@@ -1,0 +1,23 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: weather-redirect
+  namespace: adrien-test-project
+spec:
+  output:
+    to:
+      kind: ImageStreamTag
+      name: "weather-redirect:latest"
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Docker/Dockerfile
+  source:
+    type: Git
+    git:
+      uri: "https://gitlab.science.gc.ca/adc000/weather-redirection.git"
+      ref: master
+    contextDir: /
+  triggers:
+    - type: ConfigChange
+  runPolicy: Serial

@@ -1,0 +1,13 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: weather-redirect
+  namespace: adrien-test-project
+spec:
+  to:
+    kind: Service
+    name: weather-redirect
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+  port:
+    targetPort: 8080

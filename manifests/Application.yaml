@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: weather-redirect
+  namespace: adrien-test-project
+spec:
+  destination:
+    server: 'https://api.edcm-eccc-ocp-ops1.edc-mtl.ec.gc.ca:6443'
+  project: generate-manifests
+  source:
+    directory:
+      jsonnet: {}
+      recurse: true
+    path: manifests
+    repoURL: 'git@gitlab.science.gc.ca:adc000/weather-redirection.git'
+    targetRevision: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

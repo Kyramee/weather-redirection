@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-redirect
+  namespace: adrien-test-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: weather-redirect
+  template:
+    metadata:
+      labels:
+        app: weather-redirect
+    spec:
+      containers:
+        - name: container
+          image: 'image-registry.openshift-image-registry.svc:5000/adrien-test-project/weather-redirect:latest'
+          ports:
+            - containerPort: 8080
+              protocol: TCP
